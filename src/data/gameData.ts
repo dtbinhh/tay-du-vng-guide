@@ -16,7 +16,7 @@ export interface TrackedEvent {
 export const EVENT_HISTORY: TrackedEvent[] = [
   {
     "name": "SA KIM KỲ NGỘ",
-    "type": "SK tháng",
+    "type": "Tháng",
     "rounds": [
       {
         "round": 1,
@@ -32,7 +32,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "KIM NGỌC MÃN ĐƯỜNG",
-    "type": "SK tháng",
+    "type": "Tháng",
     "rounds": [
       {
         "round": 1,
@@ -48,7 +48,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "HOÀN TRẢ TÍCH NẠP x THIÊN TỨ",
-    "type": "SK tháng",
+    "type": "Tháng",
     "rounds": [
       {
         "round": 1,
@@ -69,7 +69,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "TOÀN CƠ NGŨ HÀNH",
-    "type": "SK tháng",
+    "type": "Tháng",
     "rounds": [
       {
         "round": 1,
@@ -80,7 +80,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "NGẠO LAI THẦN THẠCH",
-    "type": "SK tháng",
+    "type": "Tháng",
     "rounds": [
       {
         "round": 1,
@@ -96,7 +96,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "TRÂN HƯU HIẾN BẢO",
-    "type": "SK tháng",
+    "type": "Tháng",
     "rounds": [
       {
         "round": 1,
@@ -122,7 +122,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "ĐẠI MẠC TẦM TRÂN",
-    "type": "SK tháng",
+    "type": "Tháng",
     "rounds": [
       {
         "round": 1,
@@ -143,7 +143,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "NHÃ TẬP KHAI THÁI",
-    "type": "SK tháng",
+    "type": "Tháng",
     "rounds": [
       {
         "round": 1,
@@ -154,7 +154,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "HOAN TỤ KIM TIÊU",
-    "type": "SK quý",
+    "type": "Quý",
     "rounds": [
       {
         "round": 1,
@@ -175,7 +175,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "QUỲNH TIÊU THỊNH HỘI",
-    "type": "SK tháng",
+    "type": "Tháng",
     "rounds": [
       {
         "round": 1,
@@ -191,7 +191,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "THÚY DÃ TẦM XUÂN",
-    "type": "SK quý",
+    "type": "Quý",
     "rounds": [
       {
         "round": 1,
@@ -202,7 +202,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "VẠN TƯỢNG THIÊN DIỄN",
-    "type": "SK tháng",
+    "type": "Tháng",
     "rounds": [
       {
         "round": 1,
@@ -213,7 +213,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "LÃM NGUYỆT",
-    "type": "SK quý",
+    "type": "Quý",
     "rounds": [
       {
         "round": 1,
@@ -229,7 +229,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "MẠNH HẠ HOAN CA",
-    "type": "SK quý",
+    "type": "Quý",
     "rounds": [
       {
         "round": 1,
@@ -245,7 +245,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "HỒ TÂN DU VIÊN",
-    "type": "SK quý",
+    "type": "Quý",
     "rounds": [
       {
         "round": 1,
@@ -256,7 +256,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "VÒNG QUAY LÂM LANG",
-    "type": "SK tháng",
+    "type": "Tháng",
     "rounds": [
       {
         "round": 1,
@@ -267,7 +267,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "TIÊN VỰC PHONG HỎA",
-    "type": "SK nửa năm",
+    "type": "Nửa năm",
     "rounds": [
       {
         "round": 1,
@@ -278,7 +278,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "SỰ KIỆN VƯỜN THỎ",
-    "type": "SK tháng",
+    "type": "Tháng",
     "rounds": [
       {
         "round": 1,
@@ -299,7 +299,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "LINH KỴ TẦM TUNG",
-    "type": "SK tháng",
+    "type": "Tháng",
     "rounds": [
       {
         "round": 1,
@@ -310,7 +310,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "Quay tướng kim",
-    "type": "SK tháng",
+    "type": "Tháng",
     "rounds": [
       {
         "round": 1,
@@ -331,7 +331,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "CÔN LÔN TIÊN CẢNH",
-    "type": "SK nửa năm",
+    "type": "Nửa năm",
     "rounds": [
       {
         "round": 1,
@@ -347,7 +347,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "THẤT TỊCH",
-    "type": "SK nửa năm",
+    "type": "Nửa năm",
     "rounds": [
       {
         "round": 1,
@@ -369,7 +369,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "Ev sinh nhật",
-    "type": "SK năm",
+    "type": "Năm",
     "rounds": [
       {
         "round": 1,
@@ -380,7 +380,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "ĐỈNH CAO ĐỐI QUYẾT",
-    "type": "SK nửa năm",
+    "type": "Nửa năm",
     "rounds": [
       {
         "round": 1,
@@ -391,12 +391,23 @@ export const EVENT_HISTORY: TrackedEvent[] = [
   },
   {
     "name": "PHONG ĐÔ HUYỀN DIỆU",
-    "type": "SK nửa năm",
+    "type": "Nửa năm",
     "rounds": [
       {
         "round": 1,
         "start": "2026-10-31",
         "end": "2026-11-03"
+      }
+    ]
+  },
+  {
+    "name": "Khu vui chơi linh kỵ",
+    "type": "Tháng",
+    "rounds": [
+      {
+        "round": 1,
+        "start": "2026-11-30",
+        "end": "2026-12-02"
       }
     ]
   }
@@ -1443,7 +1454,7 @@ export const KIM_TUONG_RANK_REWARDS = [
 export const QUA_TUYEN_DUYEN_MILESTONES = [
   {
     points: 3000,
-    rewards: ['Túi đá quý 2*', 'Hộ bí mật 5*', 'Đá pháp bảo 4000*'],
+    rewards: ['Túi đá Quý 2*', 'Hộ bí mật 5*', 'Đá pháp bảo 4000*'],
   },
   {
     points: 7000,

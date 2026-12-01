@@ -172,12 +172,14 @@ function readTrackedEvents(ss) {
       const a = values[r][cName];
       const b = values[r][cStart];
       const c = values[r][cEnd];
-      const t = values[r][cType];
+      const d = values[r][cType];
       const aStr = a !== null && a !== undefined ? String(a).replace(/\s+/g, ' ').trim() : '';
-      const tStr = t !== null && t !== undefined ? String(t).replace(/\s+/g, ' ').trim() : '';
 
       if (aStr && aStr !== 'STT' && isNaN(Number(aStr))) {
         current = aStr;
+        const cStr = c !== null && c !== undefined ? String(c).replace(/\s+/g, ' ').trim() : '';
+        const dStr = d !== null && d !== undefined ? String(d).replace(/\s+/g, ' ').trim() : '';
+        const tStr = cStr || dStr;
         if (!map[current]) map[current] = { type: tStr, rounds: [] };
         else if (tStr) map[current].type = tStr;
       } else if (current && b) {

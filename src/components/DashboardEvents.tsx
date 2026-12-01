@@ -448,16 +448,28 @@ export function DashboardEvents({
                 })()}
               </div>
               <div className="space-y-1">
-                {ev.rounds.map((r) => (
-                  <div key={r.round} className="flex items-center justify-between text-xs text-slate-300">
-                    <span className="text-slate-500 flex items-center gap-1">
-                      <Clock className="w-3 h-3" /> Lần {r.round}
-                    </span>
-                    <span className="font-mono text-[11px]">
-                      {formatVNDate(r.start)} – {formatVNDate(r.end)}
-                    </span>
-                  </div>
-                ))}
+                {[...ev.rounds]
+                  .sort((a, b) => {
+                    const distOf = (r: { start: string; end: string }) => {
+                      const s = parseISODate(r.start);
+                      const e = parseISODate(r.end || r.start);
+                      if (today < s) return diffDays(s, today);
+                      if (today > e) return diffDays(today, e);
+                      return 0;
+                    };
+                    return distOf(a) - distOf(b) || b.start.localeCompare(a.start);
+                  })
+                  .slice(0, 4)
+                  .map((r) => (
+                    <div key={r.round} className="flex items-center justify-between text-xs text-slate-300">
+                      <span className="text-slate-500 flex items-center gap-1">
+                        <Clock className="w-3 h-3" /> Lần {r.round}
+                      </span>
+                      <span className="font-mono text-[11px]">
+                        {formatVNDate(r.start)} – {formatVNDate(r.end)}
+                      </span>
+                    </div>
+                  ))}
               </div>
             </div>
           ))}
