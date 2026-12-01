@@ -202,9 +202,19 @@ export async function fetchSheetSync(
     }
   }
 
+  const staticTypeByName = new Map(
+    EVENT_HISTORY.map((ev) => [ev.name.trim().toLowerCase(), ev.type || ''])
+  );
   const payload: SyncedPayload = {
     updatedAt: data.updatedAt || new Date().toISOString(),
-    events: Array.isArray(data.events) && data.events.length > 0 ? data.events : EVENT_HISTORY,
+    events:
+      Array.isArray(data.events) && data.events.length > 0
+        ? data.events.map((ev) => ({
+            ...ev,
+            name: ev.name.trim().toUpperCase(),
+            type: ev.type || staticTypeByName.get(ev.name.trim().toLowerCase()) || '',
+          }))
+        : EVENT_HISTORY,
   };
   try {
     localStorage.setItem(CACHE_KEY, JSON.stringify(payload));

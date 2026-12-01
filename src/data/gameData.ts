@@ -47,7 +47,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
     ]
   },
   {
-    "name": "HOÀN TRẢ TÍCH NẠP x THIÊN TỨ",
+    "name": "HOÀN TRẢ TÍCH NẠP X THIÊN TỨ",
     "type": "Tháng",
     "rounds": [
       {
@@ -309,7 +309,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
     ]
   },
   {
-    "name": "Quay tướng kim",
+    "name": "QUAY TƯỚNG KIM",
     "type": "Tháng",
     "rounds": [
       {
@@ -357,7 +357,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
     ]
   },
   {
-    "name": "Quỹ Linh Kỵ",
+    "name": "QUỸ LINH KỴ",
     "type": "Không phải sự kiện",
     "rounds": [
       {
@@ -368,7 +368,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
     ]
   },
   {
-    "name": "Ev sinh nhật",
+    "name": "EV SINH NHẬT",
     "type": "Năm",
     "rounds": [
       {
@@ -401,7 +401,7 @@ export const EVENT_HISTORY: TrackedEvent[] = [
     ]
   },
   {
-    "name": "Khu vui chơi linh kỵ",
+    "name": "KHU VUI CHƠI LINH KỴ",
     "type": "Tháng",
     "rounds": [
       {
