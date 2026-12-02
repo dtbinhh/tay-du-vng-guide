@@ -354,7 +354,7 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-5 sm:py-7 pb-24 lg:pb-10 max-w-7xl w-full mx-auto">
+      <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-4 max-w-7xl w-full mx-auto">
         {activeTab === 'events' && (
           <DashboardEvents
             syncedEvents={synced?.events}
@@ -387,6 +387,12 @@ export default function App() {
             onOpenImage={openImage}
           />
         )}
+
+        <footer className="mt-8 pt-4 pb-20 lg:pb-0 border-t border-white/10 text-center text-[11px] sm:text-xs text-slate-400 leading-relaxed">
+          Website chỉ sử dụng cho cộng đồng, không sử dụng cho mục đích thương mại
+          <br />
+          <span className="text-amber-300/90 font-medium">Copyright © 2026 by Lặng</span>
+        </footer>
       </main>
 
       {/* Mobile Bottom Navigation */}
