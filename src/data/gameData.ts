@@ -639,7 +639,7 @@ export const LAM_LANG_EVENTS: LamLangEvent[] = [
       {
         "floor": "Tầng 4",
         "item1": "Trang Bị Kỵ Cửu Thiên Chọn 1 Trong 2 *1",
-        "item2": "Dãy Phạn Huyền Kim *1",
+        "item2": "Địch Phàm Huyền Kim *1",
         "item3": "Thiên Công Bảo Đồ *1",
         "limit": 1,
         "price": 300,
@@ -648,7 +648,7 @@ export const LAM_LANG_EVENTS: LamLangEvent[] = [
       {
         "floor": "Tầng 5",
         "item1": "Trang Bị Kỵ Thái Hư Chọn 1 Trong 2 *1",
-        "item2": "Chủ Chân Huyền Kim *1",
+        "item2": "Chú Chân Huyền Kim *1",
         "item3": "Cửu Diệu Thần Ngọc *1",
         "limit": 1,
         "price": 500,
@@ -1382,6 +1382,12 @@ export interface HoanTuKimTieuConfig {
     tongMonTickets: number;
     tongMonManh: string;
   };
+  tyLeNau: {
+    item: string;
+    tickets: string;
+    bonus?: string;
+    highlight?: boolean;
+  }[];
   baoThiPacks: HoanTuPack[];
 }
 
@@ -1403,6 +1409,12 @@ export const HOAN_TU_KIM_TIEU_DATA: HoanTuKimTieuConfig = {
     tongMonTickets: 42,
     tongMonManh: '25 mảnh kim năm tỵ',
   },
+  tyLeNau: [
+    { item: '1 đậu đỏ', tickets: '~ 2 vé', bonus: '1 mảnh kim năm tỵ' },
+    { item: 'Max 30 đậu đỏ', tickets: '60 vé', bonus: '> 30 mảnh kim năm tỵ', highlight: true },
+    { item: '1 mè', tickets: '~ 1 vé' },
+    { item: 'Max 45 mè', tickets: '~ 50 vé', highlight: true },
+  ],
   baoThiPacks: [
     { lb: 6, tickets: 5, maxQty: 1 },
     { lb: 30, tickets: 20, maxQty: 1 },

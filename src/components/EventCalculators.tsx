@@ -81,6 +81,8 @@ export function EventCalculators({
   const [htIncludeQua5Ngay, setHtIncludeQua5Ngay] = useState(false);
   const [htIncludeCaNhan, setHtIncludeCaNhan] = useState(true);
   const [htIncludeTongMon, setHtIncludeTongMon] = useState(true);
+  const [htDauDoQty, setHtDauDoQty] = useState(0);
+  const [htMeQty, setHtMeQty] = useState(0);
   const [htPacks, setHtPacks] = useState(() =>
     htConfig.baoThiPacks.map((p) => ({
       lb: p.lb,
@@ -238,6 +240,11 @@ export function EventCalculators({
     const tamViTickets =
       (htIncludeCaNhan ? htConfig.tamVi.caNhanTickets : 0) +
       (htIncludeTongMon ? htConfig.tamVi.tongMonTickets : 0);
+    const tamViManh = (htIncludeCaNhan ? 15 : 0) + (htIncludeTongMon ? 25 : 0);
+    const nauDauDoTickets = htDauDoQty * 2;
+    const nauDauDoManh = htDauDoQty;
+    const nauMeTickets = htMeQty;
+    const nauTickets = nauDauDoTickets + nauMeTickets;
     const baoThi = htPacks.reduce(
       (acc, p) => ({ lb: acc.lb + p.lb * p.qty, tickets: acc.tickets + p.tickets * p.qty }),
       { lb: 0, tickets: 0 }
@@ -249,10 +256,16 @@ export function EventCalculators({
       quaTickets,
       dauDo,
       tamViTickets,
+      tamViManh,
+      nauDauDoTickets,
+      nauDauDoManh,
+      nauMeTickets,
+      nauTickets,
       baoThiLb: baoThi.lb,
       baoThiTickets: baoThi.tickets,
       totalLb: anhDangLb + quaLb + baoThi.lb,
-      totalTickets: anhDangTickets + quaTickets + tamViTickets + baoThi.tickets,
+      totalTickets: anhDangTickets + quaTickets + tamViTickets + nauTickets + baoThi.tickets,
+      totalManhKim: tamViManh + nauDauDoManh,
     };
   }, [
     htIncludeFree,
@@ -260,6 +273,8 @@ export function EventCalculators({
     htIncludeQua5Ngay,
     htIncludeCaNhan,
     htIncludeTongMon,
+    htDauDoQty,
+    htMeQty,
     htPacks,
     htConfig,
   ]);
@@ -519,46 +534,128 @@ export function EventCalculators({
       {/* Hoan Tu Kim Tieu */}
       {selectedEvent === 'hoan-tu' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Kim Tieu Bao Thi */}
-          <div className="lg:col-span-7 rounded-2xl border border-white/10 bg-[#121722]/90 p-4 sm:p-5 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="font-semibold text-white">Kim Tiêu Bảo Thị (Gói Lục Bảo)</h2>
-              <ResetBtn onClick={() => setHtPacks((prev) => prev.map((p) => ({ ...p, qty: 0 })))} />
+          {/* Kim Tieu Bao Thi + Ty Le Nhan Khi Nau */}
+          <div className="lg:col-span-7 space-y-5 self-start">
+            <div className="rounded-2xl border border-white/10 bg-[#121722]/90 p-4 sm:p-5 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-semibold text-white">Kim Tiêu Bảo Thị (Gói Lục Bảo)</h2>
+                <ResetBtn onClick={() => setHtPacks((prev) => prev.map((p) => ({ ...p, qty: 0 })))} />
+              </div>
+              {htPacks.map((p, idx) => (
+                <div
+                  key={p.lb}
+                  className="flex items-center justify-between gap-2 rounded-xl bg-black/30 border border-white/8 px-3.5 py-2.5"
+                >
+                  <div>
+                    <div className="text-sm font-semibold text-white">Gói {p.lb} Lục Bảo</div>
+                    <div className="text-xs text-slate-400">
+                      {p.tickets} vé / gói
+                      {p.maxQty && p.maxQty > 0 ? ` • Tối đa ${p.maxQty} gói` : ''}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="number"
+                      min={0}
+                      max={p.maxQty && p.maxQty > 0 ? p.maxQty : undefined}
+                      value={p.qty}
+                      onChange={(e) => {
+                        let v = Math.max(0, Number(e.target.value) || 0);
+                        if (p.maxQty && p.maxQty > 0) v = Math.min(v, p.maxQty);
+                        setHtPacks((prev) => prev.map((x, i) => (i === idx ? { ...x, qty: v } : x)));
+                      }}
+                      className="w-18 rounded-lg bg-[#0b0e14] border border-white/15 px-2 py-1 text-center font-mono text-sm text-white"
+                    />
+                    <span className="w-16 text-right font-mono text-xs text-amber-300">
+                      {(p.lb * p.qty).toLocaleString()} lb
+                    </span>
+                    <span className="w-16 text-right font-mono text-xs font-semibold text-emerald-400">
+                      {(p.tickets * p.qty).toLocaleString()} vé
+                    </span>
+                  </div>
+                </div>
+              ))}
             </div>
-            {htPacks.map((p, idx) => (
-              <div
-                key={p.lb}
-                className="flex items-center justify-between gap-2 rounded-xl bg-black/30 border border-white/8 px-3.5 py-2.5"
-              >
+
+            {/* Ty le nhan khi nau (Calculator) */}
+            <div className="rounded-2xl border border-white/10 bg-[#121722]/90 p-4 sm:p-5 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-semibold text-white">Tỷ Lệ Nhận Khi Nấu (Kim Tiêu Tầm Vị)</h2>
+                <ResetBtn
+                  onClick={() => {
+                    setHtDauDoQty(0);
+                    setHtMeQty(0);
+                  }}
+                />
+              </div>
+
+              {/* Dau do input */}
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-black/30 border border-white/8 px-3.5 py-2.5">
                 <div>
-                  <div className="text-sm font-semibold text-white">Gói {p.lb} Lục Bảo</div>
+                  <div className="text-sm font-semibold text-white">Đậu đỏ</div>
                   <div className="text-xs text-slate-400">
-                    {p.tickets} vé / gói
-                    {p.maxQty && p.maxQty > 0 ? ` • Tối đa ${p.maxQty} gói` : ''}
+                    ~ 2 vé &amp; 1 mảnh kim năm tỵ / đậu đỏ • Tối đa 30 (60 vé, &gt; 30 mảnh)
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
                   <input
                     type="number"
                     min={0}
-                    max={p.maxQty && p.maxQty > 0 ? p.maxQty : undefined}
-                    value={p.qty}
-                    onChange={(e) => {
-                      let v = Math.max(0, Number(e.target.value) || 0);
-                      if (p.maxQty && p.maxQty > 0) v = Math.min(v, p.maxQty);
-                      setHtPacks((prev) => prev.map((x, i) => (i === idx ? { ...x, qty: v } : x)));
-                    }}
+                    max={30}
+                    value={htDauDoQty}
+                    onChange={(e) =>
+                      setHtDauDoQty(Math.min(30, Math.max(0, Number(e.target.value) || 0)))
+                    }
                     className="w-18 rounded-lg bg-[#0b0e14] border border-white/15 px-2 py-1 text-center font-mono text-sm text-white"
                   />
-                  <span className="w-16 text-right font-mono text-xs text-amber-300">
-                    {(p.lb * p.qty).toLocaleString()} lb
+                  <div className="text-right font-mono text-xs min-w-28">
+                    <div className="font-semibold text-emerald-400">~ {htTotals.nauDauDoTickets} vé</div>
+                    <div className="text-amber-300">~ {htTotals.nauDauDoManh} mảnh kim</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Me input */}
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-black/30 border border-white/8 px-3.5 py-2.5">
+                <div>
+                  <div className="text-sm font-semibold text-white">Mè</div>
+                  <div className="text-xs text-slate-400">
+                    ~ 1 vé / mè • Tối đa 50 vé
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <input
+                    type="number"
+                    min={0}
+                    max={50}
+                    value={htMeQty}
+                    onChange={(e) =>
+                      setHtMeQty(Math.min(50, Math.max(0, Number(e.target.value) || 0)))
+                    }
+                    className="w-18 rounded-lg bg-[#0b0e14] border border-white/15 px-2 py-1 text-center font-mono text-sm text-white"
+                  />
+                  <div className="text-right font-mono text-xs min-w-28">
+                    <div className="font-semibold text-emerald-400">~ {htTotals.nauMeTickets} vé</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Reference notes */}
+              <div className="rounded-xl border border-amber-500/25 bg-amber-500/8 px-3.5 py-2.5 text-xs text-amber-200 space-y-1">
+                <div className="flex items-center gap-1.5 font-semibold text-amber-300">
+                  <Info className="w-3.5 h-3.5 shrink-0" />
+                  Tham khảo
+                </div>
+                <div className="flex flex-wrap gap-x-6 gap-y-1 text-slate-200">
+                  <span>
+                    Trung bình vé: <strong className="text-emerald-300 font-mono">250 vé</strong>
                   </span>
-                  <span className="w-16 text-right font-mono text-xs font-semibold text-emerald-400">
-                    {(p.tickets * p.qty).toLocaleString()} vé
+                  <span>
+                    Trung bình điểm: <strong className="text-amber-300 font-mono">1k - 1k2 điểm</strong>
                   </span>
                 </div>
               </div>
-            ))}
+            </div>
           </div>
 
           {/* Kim Tieu Anh Dang + Total */}
@@ -688,6 +785,18 @@ export function EventCalculators({
                   <span>Tầm Vị (Nhiệm vụ):</span>
                   <span className="font-mono">
                     <strong className="text-emerald-300">{htTotals.tamViTickets} vé</strong>
+                    {htTotals.tamViManh > 0 && (
+                      <span className="text-sky-300"> • {htTotals.tamViManh} mảnh</span>
+                    )}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Nấu ăn (Đậu đỏ + Mè):</span>
+                  <span className="font-mono">
+                    <strong className="text-emerald-300">~ {htTotals.nauTickets} vé</strong>
+                    {htTotals.nauDauDoManh > 0 && (
+                      <span className="text-sky-300"> • ~ {htTotals.nauDauDoManh} mảnh</span>
+                    )}
                   </span>
                 </div>
                 <div className="flex justify-between">
@@ -698,17 +807,23 @@ export function EventCalculators({
                   </span>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-3 pt-1">
-                <div className="rounded-xl bg-amber-500/12 border border-amber-500/30 p-3.5 text-center">
-                  <div className="text-xs text-slate-400">Tổng Lục Bảo</div>
-                  <div className="text-2xl font-bold text-amber-400 font-mono">
+              <div className="grid grid-cols-3 gap-2.5 pt-1">
+                <div className="rounded-xl bg-amber-500/12 border border-amber-500/30 p-3 text-center">
+                  <div className="text-[11px] text-slate-400">Tổng Lục Bảo</div>
+                  <div className="text-xl sm:text-2xl font-bold text-amber-400 font-mono">
                     {htTotals.totalLb.toLocaleString()}
                   </div>
                 </div>
-                <div className="rounded-xl bg-emerald-500/12 border border-emerald-500/30 p-3.5 text-center">
-                  <div className="text-xs text-slate-400">Tổng Vé</div>
-                  <div className="text-2xl font-bold text-emerald-400 font-mono">
+                <div className="rounded-xl bg-emerald-500/12 border border-emerald-500/30 p-3 text-center">
+                  <div className="text-[11px] text-slate-400">Tổng Vé</div>
+                  <div className="text-xl sm:text-2xl font-bold text-emerald-400 font-mono">
                     {htTotals.totalTickets.toLocaleString()}
+                  </div>
+                </div>
+                <div className="rounded-xl bg-sky-500/12 border border-sky-500/30 p-3 text-center">
+                  <div className="text-[11px] text-slate-400">Tổng Mảnh Kim</div>
+                  <div className="text-xl sm:text-2xl font-bold text-sky-300 font-mono">
+                    {htTotals.totalManhKim.toLocaleString()}
                   </div>
                 </div>
               </div>
@@ -1090,17 +1205,39 @@ export function EventCalculators({
 
           <div className="rounded-2xl border border-white/10 bg-[#121722]/90 p-4">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-sm font-semibold text-white">Ảnh Tổng Hợp Lâm Lang Tiên Các</span>
+              <span className="text-sm font-semibold text-white">Ảnh Tổng Hợp Lâm Lang Tiên Các (2 ảnh)</span>
               <span className="text-xs text-slate-400 flex items-center gap-1">
                 <ZoomIn className="w-3.5 h-3.5" /> Nhấn để xem full
               </span>
             </div>
-            <button
-              onClick={() => onOpenImage([{ file: '/images/image3.png', title: 'Lâm Lang Tiên Các' }], 0)}
-              className="block w-full max-w-2xl overflow-hidden rounded-xl border border-white/10 hover:border-amber-400/50 transition cursor-pointer"
-            >
-              <img src="/images/image3.png" alt="Lâm Lang Tiên Các" className="w-full h-auto" />
-            </button>
+            {(() => {
+              const llImages: LightboxImage[] = [
+                { file: '/images/image3.png', title: 'Lâm Lang Tiên Các - Thỏ thỏ Nhạc Viên (Tầng 6)' },
+                { file: '/images/lam-lang-linh-ky.jpg', title: 'Lâm Lang Tiên Các - Linh Kỵ Nhạc Viên (Tầng 6)' },
+              ];
+              return (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {llImages.map((img, idx) => (
+                    <button
+                      key={img.file}
+                      onClick={() => onOpenImage(llImages, idx)}
+                      className="group text-left overflow-hidden rounded-xl border border-white/10 hover:border-amber-400/50 bg-black/30 transition cursor-pointer"
+                    >
+                      <div className="overflow-hidden">
+                        <img
+                          src={img.file}
+                          alt={img.title}
+                          className="w-full h-56 sm:h-64 object-cover group-hover:scale-[1.02] transition duration-300"
+                        />
+                      </div>
+                      <div className="px-3 py-2 text-xs font-medium text-slate-300 border-t border-white/8">
+                        {img.title}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              );
+            })()}
           </div>
         </div>
       )}
