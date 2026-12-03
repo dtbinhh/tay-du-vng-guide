@@ -13,6 +13,7 @@ import {
   MANH_HA_HOAN_TRA,
   MANH_HA_SAT_CANH,
   QUA_TUYEN_DUYEN_MILESTONES,
+  THA_CAU_IMAGES,
 } from '../data/gameData';
 import type { LightboxImage } from './Lightbox';
 
@@ -28,6 +29,7 @@ export type EventTabKey =
   | 'con-lon'
   | 'chieu-tai'
   | 'that-tich'
+  | 'tha-cau'
   | 'sinh-nhat'
   | 'cuu-u';
 
@@ -64,6 +66,7 @@ const EVENT_TABS: { id: EventTabKey; label: string }[] = [
   { id: 'con-lon', label: 'Côn Lôn Tiên Cảnh' },
   { id: 'chieu-tai', label: 'Chiêu Tài' },
   { id: 'that-tich', label: 'Thất Tịch' },
+  { id: 'tha-cau', label: 'Thả Câu Linh Xuyên' },
   { id: 'sinh-nhat', label: 'Ev Sinh Nhật' },
   { id: 'cuu-u', label: 'Cửu U (11 ảnh)' },
 ];
@@ -2472,6 +2475,77 @@ export function EventCalculators({
                 </div>
               </button>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* Tha Cau Linh Xuyen */}
+      {selectedEvent === 'tha-cau' && (
+        <div className="space-y-5">
+          {/* Overview */}
+          <div className="rounded-2xl border border-white/10 bg-[#121722]/90 p-5 space-y-4">
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-sky-400" />
+              <h2 className="font-semibold text-white text-base">Tổng Quan Sự Kiện Thả Câu Linh Xuyên</h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="rounded-xl bg-black/30 border border-white/8 p-3.5">
+                <div className="text-xs text-slate-400">Thời gian</div>
+                <div className="text-sm font-semibold text-amber-300 mt-1">
+                  7 ngày (ngày cuối đổi quà)
+                </div>
+              </div>
+              <div className="rounded-xl bg-black/30 border border-white/8 p-3.5">
+                <div className="text-xs text-slate-400">Lịch câu cá mập</div>
+                <div className="text-sm font-semibold text-emerald-300 mt-1">
+                  Ngày thứ 2, 4, 6 của sự kiện
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-sky-500/25 bg-sky-500/8 p-3.5 text-xs text-sky-200 flex items-start gap-2.5 leading-relaxed">
+              <Info className="w-4 h-4 shrink-0 mt-0.5 text-sky-400" />
+              <div>
+                <strong>Ví dụ:</strong> Ngày <strong>1 tháng 12</strong> bắt đầu sự kiện, thì ngày{' '}
+                <strong>2</strong>, ngày <strong>4</strong>, ngày <strong>6</strong> tháng 12 sẽ có câu cá mập (ngày{' '}
+                <strong>7</strong> là ngày cuối đổi quà).
+              </div>
+            </div>
+          </div>
+
+          {/* Tha Cau Linh Xuyen Images */}
+          <div className="rounded-2xl border border-white/10 bg-[#121722]/90 p-4 sm:p-5">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-sm font-semibold text-white">
+                Hình Ảnh Tham Khảo Thả Câu Linh Xuyên ({THA_CAU_IMAGES.length} ảnh)
+              </span>
+              <span className="text-xs text-slate-400 flex items-center gap-1">
+                <ZoomIn className="w-3.5 h-3.5" /> Nhấn để xem full
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {THA_CAU_IMAGES.map((img, idx) => (
+                <button
+                  key={img.file}
+                  onClick={() => onOpenImage(THA_CAU_IMAGES, idx)}
+                  className="group overflow-hidden rounded-xl border border-white/10 bg-black/30 hover:border-amber-400/50 transition text-left cursor-pointer"
+                >
+                  <div className="aspect-[16/9] overflow-hidden bg-black/40">
+                    <img
+                      src={img.file}
+                      alt={img.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300"
+                    />
+                  </div>
+                  <div className="px-3 py-2 flex items-center justify-between text-xs text-slate-200 border-t border-white/8">
+                    <span>{img.title}</span>
+                    <ZoomIn className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       )}

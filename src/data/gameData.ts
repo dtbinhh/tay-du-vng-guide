@@ -186,6 +186,11 @@ export const EVENT_HISTORY: TrackedEvent[] = [
         "round": 2,
         "start": "2026-10-12",
         "end": "2026-10-14"
+      },
+      {
+        "round": 3,
+        "start": "2026-12-03",
+        "end": "2026-12-05"
       }
     ]
   },
@@ -408,6 +413,22 @@ export const EVENT_HISTORY: TrackedEvent[] = [
         "round": 1,
         "start": "2026-11-30",
         "end": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "name": "THẢ CÂU LINH XUYÊN",
+    "type": "Nửa năm",
+    "rounds": [
+      {
+        "round": 1,
+        "start": "2026-05-08",
+        "end": "2026-05-13"
+      },
+      {
+        "round": 2,
+        "start": "2026-12-03",
+        "end": "2026-12-08"
       }
     ]
   }
@@ -1356,6 +1377,13 @@ export const EV_SINH_NHAT_IMAGES = [
   { file: '/images/image14.jpg', title: 'Ev Sinh Nhật - Bảng 1' },
   { file: '/images/image12.jpg', title: 'Ev Sinh Nhật - Bảng 2' },
   { file: '/images/image17.jpg', title: 'Ev Sinh Nhật - Bảng 3' },
+];
+
+export const THA_CAU_IMAGES = [
+  { file: '/images/tha-cau-cho-ca-1.png', title: 'Tiệm Câu Cá - Chợ Cá (1)' },
+  { file: '/images/tha-cau-cho-ca-2.png', title: 'Tiệm Câu Cá - Chợ Cá (2)' },
+  { file: '/images/tha-cau-tiem-ngu-cu.png', title: 'Tiệm Câu Cá - Tiệm Ngư Cụ (Đổi Quà)' },
+  { file: '/images/tha-cau-hang-cau-ca.png', title: 'Hạng Câu Cá - Đồ Giám' },
 ];
 
 export interface HoanTuPack {

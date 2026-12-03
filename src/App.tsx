@@ -243,6 +243,7 @@ export default function App() {
       { key: 'con-lon', title: 'Côn Lôn Tiên Cảnh', keywords: 'con lon tien canh u lan than moc tien tuy' },
       { key: 'chieu-tai', title: 'Chiêu Tài', keywords: 'chieu tai trau tim ho cam su cam' },
       { key: 'that-tich', title: 'Thất Tịch', keywords: 'that tich diem danh' },
+      { key: 'tha-cau', title: 'Thả Câu Linh Xuyên', keywords: 'tha cau linh xuyen ca map cau ca doi qua' },
       { key: 'sinh-nhat', title: 'Ev Sinh Nhật', keywords: 'sinh nhat tran yeu do skin' },
       { key: 'cuu-u', title: 'Cửu U (11 ảnh)', keywords: 'cuu u mua 1 ban do map' },
     ];
